@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aluminum Market Intelligence Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0a0c0f;
+      --surface: #111318;
+      --surface2: #181c23;
+      --border: #1e2330;
+      --accent: #c8a96e;
+      --accent2: #4a9eff;
+      --red: #ff4d4d;
+      --yellow: #f5c842;
+      --green: #3ddc84;
+      --text: #e8eaf0;
+      --muted: #6b7280;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+      background: rgba(10, 12, 15, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem 2.5rem;
+    }
+
+    header left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    header span,
+    header left span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+    }
+
+    header right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    header badge {
+      font-family: 'DM Mono', monospace;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      position: relative;
+    }
+
+    .pulse::after {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-left: 5px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.5;
+        transform: scale(1.2);
+      }
+    }
+
+    /* Risk banner, cards, main content design, and JavaScript at the end */
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="left">
+      <div style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); background: var(--accent); width: 32px; height: 32px;"></div>
+      <span>BALL <span style="color: var(--accent)">INTEL</span></span>
+    </div>
+    <div class="right">
+      <badge>Today's Date <!-- today's date logic here --> <span class="pulse"></span></badge>
+    </div>
+  </header>
+
+  <!-- Risk Banner -->
+  <div style="background: linear-gradient(135deg, #1a0f0f, #1a1208, #0f1a0f); border: 1px solid #2a1f1f; border-radius: 12px; margin: 1.5rem 2.5rem 0; padding: 1rem; display: flex; justify-content: space-between; animation: slideIn 0.6s ease;">
+    <div style="max-width: 480px;">
+      <div style="font-size: 2.5rem;">⚠️</div>
+      <div style="font-family: 'DM Mono'; font-size: 0.75rem; color: var(--muted);">WEEKLY MARKET ASSESSMENT</div>
+      <div style="font-family: 'Bebas Neue'; font-size: 1.8rem; color: var(--red);">HIGH RISK ENVIRONMENT</div>
+      <p style="font-size: 0.85rem; color: var(--muted);"> <!-- REAL SUMMARY FROM impact_analyzer --> </p>
+    </div>
+    <div style="text-align: center;">
+      <div style="font-family: 'DM Mono'; font-size: 0.75rem; color: var(--muted);">RISK SCORE</div>
+      <div style="font-family: 'Bebas Neue'; font-size: 4rem; color: var(--red); text-shadow: 0 0 40px rgba(255, 77, 77, 0.4);"> <!-- RISK SCORE FROM impact_analyzer --> </div>
+      <div style="width: 120px; height: 4px; background: var(--border); overflow: hidden; border-radius: 2px;">
+        <div style="width: <!-- RISK SCORE -->%; height: 100%; background: linear-gradient(90deg, var(--green), var(--yellow), var(--red));"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1.5rem 2.5rem;">
+    <!-- Card 1 - Aluminum Spot Price -->
+    <!-- Card 2 - News Analyzed -->
+    <!-- Card 3 - Primary Risk Driver -->
+  </div>
+
+  <!-- Main Content Grid -->
+  <div style="display: grid; grid-template-columns: 1fr 380px; gap: 1.5rem; padding: 0 2.5rem;">
+    <!-- LEFT COLUMN -->
+
+    <!-- PRICE CHART CARD -->
+    <!-- IMPACT DISTRIBUTION CARD -->
+
+    <!-- RIGHT COLUMN -->
+
+    <!-- NEWS FEED CARD -->
+  </div>
+
+  <!-- Recommendations -->
+  <div style="padding: 0 2.5rem 2rem;">
+    <div style="font-family: 'Bebas Neue'; font-size: 1.4rem; margin-bottom: 1rem;">PROCUREMENT RECOMMENDATIONS</div>
+    <!-- Recommendation 1 -->
+    <!-- Recommendation 2 -->
+    <!-- Recommendation 3 -->
+  </div>
+
+  <!-- Footer -->
+  <footer style="border-top: 1px solid var(--border); padding: 1.5rem 2.5rem; display: flex; justify-content: space-between;">
+    <div style="font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted);">
+      Generated by <span style="color: var(--accent);">Ball Intel CrewAI</span> · Powered by Gemini 2.0 Flash + SerperDev
+    </div>
+    <div style="font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted);">
+      <!-- REAL SOURCE NAMES --> <span style="color: var(--accent);">CONFIDENTIAL — INTERNAL USE ONLY</span>
+    </div>
+  </footer>
+
+  <script>
+    // Chart.js initialization with real data
+    // Insert real date labels and price values from price_tracker inside the data object below
+    const ctx = document.getElementById('priceChart').getContext('2d');
+    const gradient = ctx.createLinearGradient(0, 0, 0, 220);
+    gradient.addColorStop(0, 'rgba(200,169,110,0.2)');
+    gradient.addColorStop(1, 'rgba(200,169,110,0)');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: [/* REAL DATE LABELS FROM price_tracker */],
+        datasets: [{
+          data: [/* REAL PRICE VALUES FROM price_tracker */],
+          borderColor: '#c8a96e',
+          borderWidth: 2,
+          backgroundColor: gradient,
+          fill: true,
+          tension: 0.4,
+          pointBackgroundColor: '#c8a96e',
+          pointRadius: 4,
+          pointHoverRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#181c23',
+            borderColor: '#1e2330',
+            borderWidth: 1,
+            titleColor: '#6b7280',
+            bodyColor: '#e8eaf0',
+            callbacks: { label: ctx => ' $' + ctx.parsed.y.toLocaleString() + '/t' }
+          }
+        },
+        scales: {
+          x: { grid: { color: '#1e2330' }, ticks: { color: '#6b7280', font: { family: 'DM Mono', size: 11 } } },
+          y: { grid: { color: '#1e2330' }, ticks: { color: '#6b7280', font: { family: 'DM Mono', size: 11 }, callback: v => '$' + v.toLocaleString() } }
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,96 @@
+{
+  "generated_at": "2026-03-06",
+  "risk": {
+    "level": "high",
+    "score": 72,
+    "label": "HIGH RISK ENVIRONMENT",
+    "summary": "US tariff escalation and energy disruptions in Europe are compounding supply-side pressure on aluminum markets. Immediate procurement review recommended."
+  },
+  "price": {
+    "current": 2487,
+    "currency": "USD",
+    "delta_pct": 3.2,
+    "trend": "up",
+    "history_labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Today"],
+    "history_values": [2401, 2389, 2420, 2445, 2468, 2487]
+  },
+  "impact_distribution": {
+    "high": 6,
+    "medium": 5,
+    "low": 3
+  },
+  "top_risk_driver": {
+    "name": "US Tariffs",
+    "horizon": "Immediate · Price impact"
+  },
+  "news": [
+    {
+      "headline": "US imposes 25% tariff on aluminum imports from Canada and Mexico",
+      "source": "Reuters",
+      "date": "Mar 05, 2026",
+      "url": "https://reuters.com/markets/commodities/us-tariff-aluminum",
+      "impact": "high",
+      "tag": "tariff"
+    },
+    {
+      "headline": "European energy prices surge 18% amid cold snap, smelters reduce output",
+      "source": "Bloomberg",
+      "date": "Mar 04, 2026",
+      "url": "https://bloomberg.com/news/energy-europe-aluminum",
+      "impact": "high",
+      "tag": "energy"
+    },
+    {
+      "headline": "Rusal faces new sanctions package from EU, exports to Europe halted",
+      "source": "Financial Times",
+      "date": "Mar 04, 2026",
+      "url": "https://ft.com/content/rusal-sanctions-eu",
+      "impact": "high",
+      "tag": "geo"
+    },
+    {
+      "headline": "China cuts aluminum production quotas by 8% in Yunnan province",
+      "source": "Mining.com",
+      "date": "Mar 03, 2026",
+      "url": "https://mining.com/china-aluminum-yunnan-cuts",
+      "impact": "medium",
+      "tag": "supply"
+    },
+    {
+      "headline": "Beverage can demand hits record high in Latin America, Q1 2026",
+      "source": "Canmaker",
+      "date": "Mar 02, 2026",
+      "url": "https://canmaker.com/latam-demand-q1-2026",
+      "impact": "medium",
+      "tag": "demand"
+    },
+    {
+      "headline": "Novelis announces $500M recycling facility expansion in Brazil",
+      "source": "Reuters",
+      "date": "Mar 01, 2026",
+      "url": "https://reuters.com/novelis-brazil-recycling",
+      "impact": "low",
+      "tag": "esg"
+    }
+  ],
+  "recommendations": [
+    {
+      "title": "Accelerate spot purchases before tariff escalation",
+      "description": "New US tariffs on Canadian and Mexican aluminum take full effect March 15. Recommend locking in 60-day forward contracts at current spot prices to hedge against projected 8-12% cost increase.",
+      "priority": "urgent",
+      "priority_label": "URGENT — Act within 5 days"
+    },
+    {
+      "title": "Diversify sourcing away from European smelters",
+      "description": "Energy-driven output cuts in Europe increase supply risk for Q2. Evaluate Australian and Middle Eastern suppliers (Alcoa, EGA) as alternative primary aluminum sources.",
+      "priority": "short",
+      "priority_label": "SHORT-TERM — Within 30 days"
+    },
+    {
+      "title": "Increase recycled aluminum content targets",
+      "description": "With Novelis expanding Brazil recycling capacity and primary prices rising, increasing UBC content reduces exposure to volatile primary aluminum markets.",
+      "priority": "watch",
+      "priority_label": "MONITOR — Strategic review Q2"
+    }
+  ]
+}
