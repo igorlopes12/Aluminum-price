@@ -1,9 +1,22 @@
 #!/usr/bin/env python
+import os
 import sys
 import warnings
 
 from datetime import datetime
+
+# Disable CrewAI/OpenTelemetry export in all local runs.
+os.environ.setdefault("OTEL_SDK_DISABLED", "true")
+os.environ.setdefault("CREWAI_DISABLE_TELEMETRY", "true")
+os.environ.setdefault("CREWAI_DISABLE_TRACKING", "true")
+
 from aluminum_price.crew import AluminumPrice
+
+# Force UTF-8 console output on Windows to avoid cp1252 charmap errors.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
 
@@ -22,7 +35,7 @@ def run():
 
     try:
         AluminumPrice().crew().kickoff(inputs=inputs)
-        print("✅ Dashboard: aluminum_dashboard.html")
+        print("Dashboard: aluminum_dashboard.html")
     except Exception as e:
         raise Exception(f"An error occurred while running the crew: {e}")
 

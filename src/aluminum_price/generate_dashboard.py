@@ -1,5 +1,7 @@
 import json
 import os
+from datetime import datetime, timedelta
+import re
 
 # ── Tag and dot mappings ──────────────────────────────────────────────────────
 TAG_CLASSES = {
@@ -29,12 +31,15 @@ RISK_ICONS = {
     "low":    "✅",
 }
 
+MAX_NEWS_ITEMS = 7
+
 # ── Helper builders ───────────────────────────────────────────────────────────
+
 
 def build_news_items(news_list):
     items = []
-    for n in news_list:
-        dot   = DOT_CLASSES.get(n["impact"], "dot-low")
+    for n in news_list[:MAX_NEWS_ITEMS]:
+        dot = DOT_CLASSES.get(n["impact"], "dot-low")
         tc, tl = TAG_CLASSES.get(n["tag"], ("tag-supply", n["tag"].upper()))
         items.append(f"""
       <div class="news-item">
@@ -64,25 +69,59 @@ def build_recommendations(recs):
     return "\n".join(items)
 
 
+def sanitize_chart_series(labels, values, generated_at):
+    """Keep chart labels aligned to values and avoid clearly stale year labels."""
+    if not labels or not values:
+        return ["Today"], [0]
+
+    n = min(len(labels), len(values))
+    labels = labels[-n:]
+    values = values[-n:]
+
+    years = []
+    for label in labels:
+        match = re.search(r"(19|20)\d{2}", str(label))
+        if match:
+            years.append(int(match.group(0)))
+
+    current_year = datetime.now().year
+    if years and max(years) < current_year:
+        try:
+            base = datetime.strptime(generated_at, "%Y-%m-%d")
+        except Exception:
+            base = datetime.now()
+        labels = [
+            (base - timedelta(days=(n - i - 1))).strftime("%d %b")
+            for i in range(n)
+        ]
+
+    return labels, values
+
+
 # ── Main renderer ─────────────────────────────────────────────────────────────
 
 def render_dashboard(data: dict) -> str:
-    r     = data["risk"]
-    p     = data["price"]
-    dist  = data["impact_distribution"]
+    r = data["risk"]
+    p = data["price"]
+    dist = data["impact_distribution"]
     total = dist["high"] + dist["medium"] + dist["low"]
-    high_pct   = round(dist["high"]   / total * 100) if total else 0
+    high_pct = round(dist["high"] / total * 100) if total else 0
     medium_pct = round(dist["medium"] / total * 100) if total else 0
-    low_pct    = round(dist["low"]    / total * 100) if total else 0
+    low_pct = round(dist["low"] / total * 100) if total else 0
 
     delta_class = "delta-up" if p["trend"] == "up" else "delta-down"
     delta_arrow = "▲" if p["trend"] == "up" else "▼"
-    delta_sign  = "+" if p["trend"] == "up" else "-"
-    risk_icon   = RISK_ICONS.get(r["level"], "⚠️")
-    top_arrow   = "▲" if p["trend"] == "up" else "▼"
+    delta_sign = "+" if p["trend"] == "up" else "-"
+    risk_icon = RISK_ICONS.get(r["level"], "⚠️")
+    top_arrow = "▲" if p["trend"] == "up" else "▼"
 
-    chart_labels = json.dumps(p["history_labels"])
-    chart_prices = json.dumps(p["history_values"])
+    labels, prices = sanitize_chart_series(
+      p["history_labels"],
+      p["history_values"],
+      data.get("generated_at", datetime.now().strftime("%Y-%m-%d")),
+    )
+    chart_labels = json.dumps(labels)
+    chart_prices = json.dumps(prices)
 
     news_html = build_news_items(data["news"])
     recs_html = build_recommendations(data["recommendations"])
@@ -145,7 +184,7 @@ def render_dashboard(data: dict) -> str:
   .card-value.gold{{color:var(--accent)}} .card-value.blue{{color:var(--accent2)}}
   .card-sub{{font-size:.78rem;color:var(--muted);margin-top:4px;display:flex;align-items:center;gap:6px}}
   .delta-up{{color:var(--red)}} .delta-down{{color:var(--green)}}
-  .grid-main{{display:grid;grid-template-columns:1fr 380px;gap:1.5rem}}
+  .grid-main{{display:grid;grid-template-columns:1fr 380px;gap:1.5rem;align-items:stretch}}
   .chart-card{{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem}}
   .chart-header{{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem}}
   .chart-tabs{{display:flex;gap:4px;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:3px}}
@@ -162,9 +201,13 @@ def render_dashboard(data: dict) -> str:
   .impact-bar{{height:100%;border-radius:3px;transition:width 1s ease}}
   .bar-high{{background:var(--red)}} .bar-med{{background:var(--yellow)}} .bar-low{{background:var(--green)}}
   .impact-count{{font-family:var(--font-mono);font-size:.75rem;color:var(--text);width:20px;text-align:right}}
-  .news-card{{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}}
+  .news-card{{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;max-height:640px;height:100%}}
   .news-header{{padding:1rem 1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}}
-  .news-item{{padding:1rem 1.5rem;border-bottom:1px solid var(--border);display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:start;transition:background .2s;cursor:pointer}}
+  .news-list{{overflow-y:auto;max-height:580px}}
+  .news-list::-webkit-scrollbar{{width:6px}}
+  .news-list::-webkit-scrollbar-track{{background:var(--surface)}}
+  .news-list::-webkit-scrollbar-thumb{{background:var(--border);border-radius:8px}}
+  .news-item{{padding:.8rem 1rem;border-bottom:1px solid var(--border);display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:start;transition:background .2s;cursor:pointer}}
   .news-item:hover{{background:var(--surface2)}} .news-item:last-child{{border-bottom:none}}
   .impact-dot{{width:8px;height:8px;border-radius:50%;margin-top:6px;flex-shrink:0}}
   .dot-high{{background:var(--red);box-shadow:0 0 8px rgba(255,77,77,.5)}}
@@ -288,7 +331,7 @@ def render_dashboard(data: dict) -> str:
       <div class="news-header">
         <div class="section-title" style="margin-bottom:0">NEWS FEED</div>
       </div>
-      {news_html}
+      <div class="news-list">{news_html}</div>
     </div>
   </div>
 
@@ -370,7 +413,7 @@ def generate_dashboard(json_path: str, output_path: str):
     html = render_dashboard(data)
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(html)
-    print(f"✅ Dashboard generated: {output_path}")
+    print(f"Dashboard generated: {output_path}")
 
 
 if __name__ == "__main__":

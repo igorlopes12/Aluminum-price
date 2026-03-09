@@ -31,7 +31,7 @@ class AluminumPriceTool(BaseTool):
             latest = hist["Close"].iloc[-1]
             oldest = hist["Close"].iloc[0]
             change = ((latest - oldest) / oldest) * 100
-            trend = "📈 Rising" if change > 0 else "📉 Falling" if change < 0 else "➡️ Stable"
+            trend = "Rising" if change > 0 else "Falling" if change < 0 else "Stable"
 
             return (
                 f"Aluminum Futures Price (Yahoo Finance):\n"

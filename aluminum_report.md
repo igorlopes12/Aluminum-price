@@ -1,128 +1,100 @@
-# Executive Aluminum Market Report
+# Executive Aluminum Market Report for Ball Corporation
 
 ## Executive Summary
-
-The current aluminum market environment is marked by significant volatility, primarily due to geopolitical tensions, tariff impacts, and rising energy costs. This high-risk environment requires immediate strategic adjustments for Ball Corporation's procurement processes. This week's overall market risk rating is **High**, reflecting severe supply disruptions and cost pressures.
+The aluminum market currently faces significant volatility driven by geopolitical tensions, rising energy costs, and supply constraints. This week’s market risk rating is **High** due to escalating conflicts impacting supply and price stability. Key risks include disruptions from Middle East conflicts, shutdowns due to energy costs, and potential EU sanctions against Russian aluminum. These factors are driving aluminum prices upward, necessitating immediate strategic actions for cost management and supply chain stability.
 
 ## Aluminum Price Overview
-
-- **Current Spot Price**: $3,369.00 USD/ton
-- **30-Day Average**: $3,179.85 USD/ton (up 12.15%)
-- **90-Day Average**: $2,836.24 USD/ton (up 18.74%)
-- **Trend Direction**: Rising 📈
-
-### Price Context
-Aluminum prices are on an upward trajectory due to a combination of geopolitical conflicts in the Middle East, domestic tariffs causing price divergences, and soaring energy costs affecting production capabilities.
+- **Current Aluminum Spot Price**: $3,325.50 USD/ton
+- **30-day Price Trend**: +9.80%, indicating a rising trend.
+- **90-day Price Trend**: +18.93%, indicating a continued escalation in prices.
+- **Context**: Rising prices are attributed to geopolitical tensions and energy-related supply disruptions, notably in the Middle East and Europe.
 
 ## Top News & Impact Analysis
-
-1. **Power trumps tariffs as another US aluminum smelter shuts**
-   - **Impact**: High
-   - **Summary**: Energy cost spikes have forced another US smelter to halt operations, highlighting the fragility of domestic supply chains.
-
-2. **US aluminum prices break away as tariffs collide with global supply**
-   - **Impact**: High
-   - **Summary**: Tariffs are further straining supply channels, causing a significant price divergence between US and global levels.
-
-3. **Aluminum rallies after Qatar halts output**
-   - **Impact**: High
-   - **Summary**: The suspension of output in Qatar due to regional issues has tightened global supply, driving prices upwards.
+1. **Middle East Geopolitical Tensions**: Conflicts in the Middle East, particularly the escalation involving Iran, are threatening global aluminum supply chains, pushing prices upward.
+2. **US Smelter Shutdown**: High energy costs have forced a major US aluminum smelter closure, underscoring domestic supply vulnerabilities.
+3. **Russian Aluminum Sanctions**: Potential EU sanctions against Russian imports pose long-term supply challenges, with immediate market implications.
 
 ## Risk Alerts
 
-### Top 3 Risks Requiring Immediate Attention
+### 1. Middle East Conflict and Supply Disruptions
+- **Severity**: High
+- **Risk**: Supply constraints and route vulnerabilities due to heightened geopolitical tensions.
+- **Recommended Action**: Prioritize securing alternative suppliers outside the Middle Eastern region to buffer against potential disruptions.
 
-1. **Supply Constraints Due to Qatar Output Halt**
-   - **Severity**: High
-   - **Action**: Secure alternative sourcing and review existing contracts to ensure supply continuity.
-  
-2. **Impact of US Tariffs on Price and Supply**
-   - **Severity**: High
-   - **Action**: Explore off-tariff importing options or renegotiate supplier terms to mitigate tariff impact.
+### 2. Rising Energy Costs Impacting Production
+- **Severity**: High
+- **Risk**: The closure of domestic smelters due to unsustainable energy costs can lead to increased dependency on imports.
+- **Recommended Action**: Explore energy hedging strategies to mitigate future production cost surges and seek collaborative agreements with energy providers.
 
-3. **Geopolitical Tensions in the Middle East**
-   - **Severity**: High
-   - **Action**: Implement hedging strategies and diversify supply routes to minimize disruption risks.
+### 3. Potential EU Sanctions on Russian Aluminum
+- **Severity**: Medium
+- **Risk**: Anticipated long-term supply chain disruptions if the EU proceeds with banning Russian aluminum.
+- **Recommended Action**: Develop strategic partnerships in diverse geopolitical areas to ensure supply continuity and evaluate long-term contracts focusing on non-sanctioned origins.
 
 ## Recommendations for Ball Corporation's Procurement Team
-
-1. **Expand Supplier Network**
-   - Urgently broaden and diversify supplier bases to include countries unimpacted by current geopolitical and tariff issues.
-
-2. **Engage in Hedging Contracts**
-   - Secure aluminum at current prices through futures contracts to mitigate against anticipated further increases.
-
-3. **Optimize Energy Use**
-   - Investigate energy-efficient production methods and negotiate fixed-rate energy contracts to shield against cost volatility.
+1. **Diversify Supply Locations**: Expand supplier base geographically to mitigate regional risks, particularly away from heavily impacted regions like the Middle East.
+2. **Implement Price Risk Management**: Utilize financial instruments to hedge against the price volatility currently affecting aluminum inputs.
+3. **Energy Cost Management**: Explore renewable energy alternatives and strategic partnerships to stabilize energy-related production costs.
+4. **Stay Informed**: Implement a robust monitoring system for geopolitical developments that may impact supply chains and optimize procurement strategies accordingly.
 
 ## Appendix: Full News List and Classifications
 
-1. **Headline: Power trumps tariffs as another US aluminum smelter shuts**
-   - **Source**: Reuters
-   - **Date**: Feb 18, 2026
-   - **URL**: [Read more](https://www.reuters.com/markets/commodities/power-trumps-tariffs-another-us-aluminium-smelter-shuts-2026-02-18/)
-   - **Impact**: High
-   - **Tag**: Energy
+1. **Power trumps tariffs as another US aluminum smelter shuts**  
+   - **Source**: Reuters  
+   - **Impact**: High  
+   - **Tag**: Energy | Tariff  
+   - **Summary**: Smelter closure due to unsustainable energy costs.
 
-2. **Headline: US aluminium prices break away as tariffs collide with global supply**
-   - **Source**: AlCircle
-   - **Date**: Mar 5, 2026
-   - **URL**: [Read more](http://www.alcircle.com/news/us-aluminium-prices-break-away-as-tariffs-collide-with-global-supply-strain-117048)
-   - **Impact**: High
-   - **Tag**: Tariff
+2. **Risks to Western aluminum supply rise as Iran war escalates**  
+   - **Source**: Reuters  
+   - **Impact**: High  
+   - **Tag**: Geo | Supply  
+   - **Summary**: Escalating Iran conflict heightened Western supply risks.
 
-3. **Headline: Aluminium rallies after Qatar halts output**
-   - **Source**: The Economic Times
-   - **Date**: Mar 4, 2026
-   - **URL**: [Read more](https://m.economictimes.com/markets/commodities/news/aluminium-rallies-after-qatar-halts-output/articleshow/128998253.cms)
-   - **Impact**: High
-   - **Tag**: Supply
+3. **LME aluminum climbs above $3,220t amid geopolitics**  
+   - **Source**: Alcircle  
+   - **Impact**: High  
+   - **Tag**: Geo | Energy  
+   - **Summary**: Price rises due to geopolitical tensions and low inventories.
 
-4. **Headline: Aluminium Prices Soar as Tariffs and Energy Costs Reshape the Market**
-   - **Source**: Investing.com
-   - **Date**: Mar 5, 2026
-   - **URL**: [Read more](https://www.investing.com/analysis/aluminium-prices-soar-as-tariffs-and-energy-costs-reshape-the-market-200674422)
-   - **Impact**: High
-   - **Tag**: Energy
+4. **Middle East conflict threatens supply disruptions**  
+   - **Source**: Mining Weekly  
+   - **Impact**: High  
+   - **Tag**: Supply | Geo  
+   - **Summary**: Fears of supply disruptions from the Middle East war escalate.
 
-5. **Headline: Aluminium Prices Surge Amid Middle East Tensions**
-   - **Source**: Veridicor
-   - **Date**: Mar 5, 2026
-   - **URL**: [Read more](https://veridicor.com/2026/03/05/aluminium-prices-surge-amid-middle-east-tensions/)
-   - **Impact**: High
-   - **Tag**: Geopolitical
+5. **Geopolitical risks tightening Asian aluminum market**  
+   - **Source**: S&P Global  
+   - **Impact**: High  
+   - **Tag**: Geo | Demand  
+   - **Summary**: Middle East tensions forecasted to impact Asian markets.
 
-6. **Headline: US aluminium consumers pay the spiralling cost of tariffs**
-   - **Source**: Reuters
-   - **Date**: Jan 21, 2026
-   - **URL**: [Read more](https://www.reuters.com/markets/commodities/metals/us-aluminium-consumers-pay-spiralling-cost-tariffs-2026-01-21/)
-   - **Impact**: Medium
-   - **Tag**: Tariff
+6. **EU sanctions on Russian aluminum imports**  
+   - **Source**: Mining.com  
+   - **Impact**: Medium  
+   - **Tag**: Sanction | Supply  
+   - **Summary**: Potential ban on Russian aluminum imports impacting European supply.
 
-7. **Headline: China's oil buffers soften Gulf disruption risk as aluminum prices jump**
-   - **Source**: CNBC
-   - **Date**: Mar 5, 2026
-   - **URL**: [Read more](https://www.cnbc.com/video/2026/03/05/chinas-oil-buffers-soften-gulf-disruption-risk-as-aluminum-prices-jump.html)
-   - **Impact**: High
-   - **Tag**: Geopolitical
+7. **Qatar halts output amid Iran conflict**  
+   - **Source**: Bloomberg  
+   - **Impact**: High  
+   - **Tag**: Geo | Supply  
+   - **Summary**: Supply strain due to production halt.
 
-8. **Headline: Aluminium price jumps as Iran conflict puts Middle East supply at risk**
-   - **Source**: Mining.com
-   - **Date**: Mar 2, 2026
-   - **URL**: [Read more](https://www.mining.com/web/aluminum-price-jumps-as-iran-conflict-puts-middle-east-supply-at-risk/)
-   - **Impact**: High
-   - **Tag**: Supply
+8. **Environmental Penalties in Aluminum Industry Guide**  
+   - **Source**: Discovery Alert  
+   - **Impact**: Medium  
+   - **Tag**: ESG | Energy  
+   - **Summary**: Stricter environmental penalties reshaping industry.
 
-9. **Headline: Geopolitical risks in Middle East seen tightening Asian aluminum markets**
-   - **Source**: S&P Global
-   - **Date**: Mar 2, 2026
-   - **URL**: [Read more](https://www.spglobal.com/energy/en/news-research/latest-news/metals/030226-geopolitical-risks-in-middle-east-seen-tightening-asian-aluminum-market)
-   - **Impact**: High
-   - **Tag**: Geopolitical
+9. **Automotive Aluminum Market Analysis Report 2026**  
+   - **Source**: Yahoo Finance  
+   - **Impact**: Medium  
+   - **Tag**: Demand  
+   - **Summary**: Growth driven by electrification trends.
 
-10. **Headline: Environmental Penalties in Aluminium Industry Guide**
-    - **Source**: Discovery Alert
-    - **Date**: Mar, 2026
-    - **URL**: [Read more](https://discoveryalert.com.au/environmental-regulations-metal-processing-industries-2026/)
-    - **Impact**: Medium
-    - **Tag**: ESG
+10. **Aluminum Market Trends and Outlook**  
+    - **Source**: Precedence Research  
+    - **Impact**: Medium  
+    - **Tag**: Demand/Supply  
+    - **Summary**: Increased demand in automotive and aerospace sectors.

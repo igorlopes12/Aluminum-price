@@ -6,6 +6,7 @@ authors = [{ name = "Your Name", email = "you@example.com" }]
 requires-python = ">=3.10,<3.14"
 dependencies = [
     "crewai[anthropic,google-genai,litellm,tools]==1.10.1",
+    "flask>=3.1.3",
     "yfinance>=1.2.0",
 ]
 
@@ -16,6 +17,7 @@ train = "aluminum_price.main:train"
 replay = "aluminum_price.main:replay"
 test = "aluminum_price.main:test"
 run_with_trigger = "aluminum_price.main:run_with_trigger"
+serve = "server:main"
 
 [build-system]
 requires = ["hatchling"]

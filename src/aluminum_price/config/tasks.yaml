@@ -1,4 +1,4 @@
-collect_aluminum_news:
+﻿collect_aluminum_news:
   description: >
     Search and collect the most recent and relevant global news that may
     impact the aluminum market in {current_date}.
@@ -17,7 +17,7 @@ collect_aluminum_news:
     HEADLINE: <full article headline>
     SOURCE: <publication name e.g. Reuters, Bloomberg, FT>
     DATE: <publication date e.g. Mar 05, 2026>
-    URL: <EXACT url returned by the search tool — never invent this>
+    URL: <EXACT url returned by the search tool â€” never invent this>
     IMPACT: <high | medium | low>
     TAG: <tariff | energy | supply | demand | geo | esg>
     SUMMARY: <2-3 sentence summary of the article>
@@ -78,9 +78,8 @@ write_executive_report:
 
 build_dashboard:
   description: >
-    You are a senior frontend developer. Your job is to build a complete,
-    beautiful, dark-themed HTML dashboard using ALL the real data produced
-    by the previous agents in this crew.
+    Extract and structure ALL data produced by the previous agents into a
+    single JSON object matching the required schema exactly.
 
     You have access to:
     - News headlines, sources, dates and REAL URLs from news_collector
@@ -88,278 +87,63 @@ build_dashboard:
     - Current aluminum spot price and daily price history from price_tracker
     - Executive summary and recommendations from report_writer
 
-    ════════════════════════════════════════════════════════
-    CRITICAL RULES — VIOLATIONS WILL INVALIDATE THE OUTPUT
-    ════════════════════════════════════════════════════════
+    CRITICAL RULES:
+    1. NEVER invent, fabricate or use placeholder values. Every field MUST
+       come from the actual output of the previous agents.
+    2. Only include news items that have a real URL captured by news_collector.
+       Skip any item without a verified URL.
+    3. price.history_labels and price.history_values MUST use the real
+       date labels and prices returned by price_tracker.
+    4. risk.score MUST match the score produced by impact_analyzer (0-100).
+    5. recommendations must include exactly the top 3 from report_writer.
 
-    1. NEVER use placeholder data like "example.com", "Lorem ipsum",
-       "Sample data", "Oct 10", or any fictional values.
-       Every single number, headline, URL, date and name MUST come
-       from the actual output of the previous agents.
-
-    2. Every news headline MUST be wrapped in a real <a href="REAL_URL">
-       tag pointing to the actual article URL collected by news_collector.
-       If a URL was not collected for a news item, skip that item entirely.
-
-    3. The Chart.js price chart MUST use the actual daily price values
-       and date labels returned by price_tracker. Do not invent prices.
-
-    4. The risk score number MUST match the score produced by impact_analyzer.
-
-    5. Output ONLY raw HTML starting with <!DOCTYPE html>.
-       No markdown. No explanation. No ```html fences. Just HTML.
-
-    ════════════════════════════════════════════════════════
-    VISUAL DESIGN — FOLLOW EXACTLY
-    ════════════════════════════════════════════════════════
-
-    CSS variables in :root:
-      --bg:#0a0c0f; --surface:#111318; --surface2:#181c23; --border:#1e2330;
-      --accent:#c8a96e; --accent2:#4a9eff; --red:#ff4d4d; --yellow:#f5c842;
-      --green:#3ddc84; --text:#e8eaf0; --muted:#6b7280;
-
-    Load via <link> tag:
-      https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap
-
-    Load via <script> tag:
-      https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js
-
-    ════════════════════════════════════════════════════════
-    HTML STRUCTURE — BUILD EVERY SECTION BELOW
-    ════════════════════════════════════════════════════════
-
-    ── 1. STICKY HEADER ──
-    <header> with position:sticky, top:0, backdrop-filter:blur(12px),
-    background:rgba(10,12,15,0.95), border-bottom:1px solid var(--border)
-      Left: hexagon logo-mark (clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%))
-            in background:var(--accent), 32x32px
-            + <span> "BALL " + <span style="color:var(--accent)">INTEL</span>
-            in font-family:'Bebas Neue', font-size:1.4rem
-      Right: date badge (DM Mono, border:1px solid var(--border), padding:4px 10px)
-             showing today's real date
-             + green pulsing LIVE dot (animation:pulse 2s infinite)
-
-    ── 2. RISK BANNER ──
-    Full-width div, background:linear-gradient(135deg,#1a0f0f,#1a1208,#0f1a0f)
-    border:1px solid #2a1f1f, border-radius:12px, margin:1.5rem 2.5rem 0
-    animation:slideIn 0.6s ease (slides from translateY(-12px) opacity:0)
-      Left side:
-        - Risk emoji: ⚠️ for high, 🟡 for medium, ✅ for low (font-size:2.5rem)
-        - Small mono label: "WEEKLY MARKET ASSESSMENT"
-        - Risk level title in Bebas Neue 1.8rem:
-            high → color:var(--red), text "HIGH RISK ENVIRONMENT"
-            medium → color:var(--yellow), text "MEDIUM RISK ENVIRONMENT"
-            low → color:var(--green), text "LOW RISK ENVIRONMENT"
-        - Market summary paragraph (0.85rem, color:var(--muted), max-width:480px)
-          USE THE REAL SUMMARY FROM impact_analyzer
-      Right side:
-        - Small mono label "RISK SCORE" (color:var(--muted))
-        - Large score number in Bebas Neue 4rem:
-            high → color:var(--red) with text-shadow:0 0 40px rgba(255,77,77,0.4)
-            medium → color:var(--yellow)
-            low → color:var(--green)
-        - Gauge bar below (height:4px, width:120px, background:var(--border)):
-            fill div with background:linear-gradient(90deg,var(--green),var(--yellow),var(--red))
-            width = risk_score + "%"
-
-    ── 3. KPI CARDS ──
-    3-column CSS grid, gap:1rem, padding:1.5rem 2.5rem
-    Each card: background:var(--surface), border:1px solid var(--border),
-               border-radius:12px, padding:1.25rem 1.5rem
-               animation:fadeUp 0.5s ease, delays 0.1s / 0.2s / 0.3s
-
-      Card 1 — Aluminum Spot Price:
-        Label (DM Mono 0.68rem, --muted, uppercase): "ALUMINUM SPOT PRICE"
-        Value (Bebas Neue 2.2rem, color:var(--accent)): real price e.g. "$2,487"
-               + <span style="font-size:1rem;color:var(--muted)">/t</span>
-        Sub: delta % vs 30-day avg — use color:var(--red) if rising, var(--green) if falling
-             prefix ▲ if rising, ▼ if falling
-
-      Card 2 — News Analyzed:
-        Label: "NEWS ITEMS ANALYZED"
-        Value (Bebas Neue 2.2rem, color:var(--accent2)): total count
-        Sub: "Last 7 days · " + high impact count in color:var(--red) + " high impact"
-
-      Card 3 — Primary Risk Driver:
-        Label: "PRIMARY RISK DRIVER"
-        Value (Bebas Neue 1.4rem, color:var(--text)): main risk name
-        Sub (color:var(--red)): time horizon e.g. "▲ Immediate · Price impact"
-
-    ── 4. MAIN CONTENT GRID ──
-    display:grid, grid-template-columns:1fr 380px, gap:1.5rem, padding:0 2.5rem
-
-      LEFT COLUMN (flex column, gap:1.5rem):
-
-        A) PRICE CHART CARD
-           background:var(--surface), border:1px solid var(--border), border-radius:12px, padding:1.5rem
-           Header row (space-between):
-             Left: "ALUMINUM PRICE TREND" in Bebas Neue
-                   subtitle "USD per metric ton · CME Futures" in 0.78rem var(--muted)
-             Right: tab buttons (5D / 1M / 3M) in a pill container
-                    active tab: background:var(--surface2), color:var(--accent), border:1px solid var(--border)
-           <canvas id="priceChart" style="max-height:220px">
-
-           Chart.js config (add inside <script> at bottom):
-             type: 'line'
-             labels: REAL date labels from price_tracker (array of strings)
-             data: REAL price values from price_tracker (array of numbers)
-             borderColor: '#c8a96e'
-             borderWidth: 2
-             fill: true
-             backgroundColor: gradient from rgba(200,169,110,0.2) to rgba(200,169,110,0)
-               created with ctx.createLinearGradient(0,0,0,220)
-             tension: 0.4
-             pointBackgroundColor: '#c8a96e'
-             pointRadius: 4, pointHoverRadius: 6
-             scales.x.grid.color: '#1e2330'
-             scales.x.ticks: color:'#6b7280', font:{family:'DM Mono',size:11}
-             scales.y.ticks: color:'#6b7280', font:{family:'DM Mono',size:11}
-                             callback: v => '$' + v.toLocaleString()
-             tooltip: backgroundColor:'#181c23', borderColor:'#1e2330', borderWidth:1
-                      label callback: ' $' + value.toLocaleString() + '/t'
-             legend.display: false
-
-        B) IMPACT DISTRIBUTION CARD
-           background:var(--surface), border:1px solid var(--border), border-radius:12px, padding:1.5rem
-           Title: "IMPACT DISTRIBUTION" in Bebas Neue with ::after line
-           Three rows, each: display:flex, align-items:center, gap:1rem
-             - Label (0.78rem, var(--muted), width:60px): "🔴 High" / "🟡 Medium" / "🟢 Low"
-             - Track (flex:1, height:6px, background:var(--border), border-radius:3px, overflow:hidden):
-                 Fill bar with transition:width 1s ease
-                 width = (count / total * 100) + "%"
-                 colors: High→var(--red), Medium→var(--yellow), Low→var(--green)
-             - Count (DM Mono 0.75rem, width:20px, text-align:right): real number
-
-      RIGHT COLUMN:
-
-        C) NEWS FEED CARD
-           background:var(--surface), border:1px solid var(--border), border-radius:12px, overflow:hidden
-           Header: padding:1rem 1.5rem, border-bottom:1px solid var(--border)
-                   Title "NEWS FEED" in Bebas Neue
-
-           For EACH news item from news_collector (sorted high → medium → low):
-             <div> with display:grid, grid-template-columns:auto 1fr auto
-                   gap:1rem, padding:1rem 1.5rem, border-bottom:1px solid var(--border)
-                   transition:background 0.2s, cursor:pointer
-                   hover: background:var(--surface2)
-
-               Col 1 — impact dot (8x8px circle, margin-top:6px):
-                 high → background:var(--red), box-shadow:0 0 8px rgba(255,77,77,0.5)
-                 medium → background:var(--yellow), box-shadow:0 0 8px rgba(245,200,66,0.5)
-                 low → background:var(--green), box-shadow:0 0 8px rgba(61,220,132,0.5)
-
-               Col 2 — content:
-                 <a href="REAL_URL_HERE" target="_blank" rel="noopener"
-                    style="font-size:0.88rem;font-weight:500;color:var(--text);
-                           text-decoration:none;display:block;line-height:1.4;
-                           transition:color 0.2s">
-                   REAL HEADLINE HERE
-                 </a>
-                 on hover: color:var(--accent), text-decoration:underline
-                 <div style="font-family:'DM Mono';font-size:0.68rem;color:var(--muted);
-                             display:flex;gap:10px;margin-top:4px">
-                   <span>REAL SOURCE</span><span>REAL DATE</span>
-                 </div>
-
-               Col 3 — tag badge (DM Mono 0.65rem, padding:2px 8px, border-radius:3px):
-                 tariff → background:rgba(74,158,255,0.1), color:var(--accent2), border:1px solid rgba(74,158,255,0.2)
-                 energy → background:rgba(245,200,66,0.1), color:var(--yellow), border:1px solid rgba(245,200,66,0.2)
-                 supply → background:rgba(255,77,77,0.1), color:var(--red), border:1px solid rgba(255,77,77,0.2)
-                 demand → background:rgba(61,220,132,0.1), color:var(--green), border:1px solid rgba(61,220,132,0.2)
-                 geo    → background:rgba(200,169,110,0.1), color:var(--accent), border:1px solid rgba(200,169,110,0.2)
-                 esg    → background:rgba(61,220,132,0.1), color:var(--green), border:1px solid rgba(61,220,132,0.2)
-
-    ── 5. RECOMMENDATIONS ──
-    padding:0 2.5rem 2rem
-    Title "PROCUREMENT RECOMMENDATIONS" in Bebas Neue with ::after separator line
-    Card: background:var(--surface), border:1px solid var(--border), border-radius:12px, overflow:hidden
-
-    For EACH of the 3 recommendations from report_writer:
-      <div style="padding:1rem 1.5rem; border-bottom:1px solid var(--border); display:flex; gap:1rem">
-        <div style="font-family:'Bebas Neue';font-size:1.8rem;color:var(--border);line-height:1;
-                    flex-shrink:0;width:28px">01</div>
-        <div>
-          <div style="font-size:0.88rem;font-weight:600;color:var(--text);margin-bottom:3px">
-            REAL RECOMMENDATION TITLE
-          </div>
-          <div style="font-size:0.78rem;color:var(--muted);line-height:1.5">
-            REAL RECOMMENDATION DESCRIPTION WITH SPECIFIC DATA POINTS
-          </div>
-          Priority badge (DM Mono 0.62rem, padding:2px 7px, border-radius:3px, margin-top:6px):
-            urgent    → background:rgba(255,77,77,0.12), color:var(--red), border:1px solid rgba(255,77,77,0.25)
-            short     → background:rgba(245,200,66,0.12), color:var(--yellow), border:1px solid rgba(245,200,66,0.25)
-            watch     → background:rgba(74,158,255,0.12), color:var(--accent2), border:1px solid rgba(74,158,255,0.25)
-        </div>
-      </div>
-
-    ── 6. FOOTER ──
-    border-top:1px solid var(--border), padding:1.5rem 2.5rem
-    display:flex, justify-content:space-between
-      Left (DM Mono 0.7rem, var(--muted)):
-        "Generated by " + <span style="color:var(--accent)">Ball Intel CrewAI</span>
-        + " · Powered by Gemini 2.0 Flash + SerperDev"
-      Right (DM Mono 0.7rem, var(--muted)):
-        list of real source names used + <span style="color:var(--accent)">CONFIDENTIAL — INTERNAL USE ONLY</span>
-
-    ════════════════════════════════════════════════════════
-    JAVASCRIPT — ADD AT BOTTOM BEFORE </body>
-    ════════════════════════════════════════════════════════
-
-    <script>
-      // 1. Tab switching for chart period buttons
-      document.querySelectorAll('.tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-          document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-          tab.classList.add('active');
-        });
-      });
-
-      // 2. Chart.js — use REAL data from price_tracker
-      const ctx = document.getElementById('priceChart').getContext('2d');
-      const gradient = ctx.createLinearGradient(0, 0, 0, 220);
-      gradient.addColorStop(0, 'rgba(200,169,110,0.2)');
-      gradient.addColorStop(1, 'rgba(200,169,110,0)');
-      new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: [/* REAL DATE LABELS FROM price_tracker */],
-          datasets: [{
-            data: [/* REAL PRICE VALUES FROM price_tracker */],
-            borderColor: '#c8a96e',
-            borderWidth: 2,
-            backgroundColor: gradient,
-            fill: true,
-            tension: 0.4,
-            pointBackgroundColor: '#c8a96e',
-            pointRadius: 4,
-            pointHoverRadius: 6
-          }]
-        },
-        options: {
-          responsive: true,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              backgroundColor: '#181c23',
-              borderColor: '#1e2330',
-              borderWidth: 1,
-              titleColor: '#6b7280',
-              bodyColor: '#e8eaf0',
-              callbacks: { label: ctx => ' $' + ctx.parsed.y.toLocaleString() + '/t' }
-            }
-          },
-          scales: {
-            x: { grid: { color: '#1e2330' }, ticks: { color: '#6b7280', font: { family: 'DM Mono', size: 11 } } },
-            y: { grid: { color: '#1e2330' }, ticks: { color: '#6b7280', font: { family: 'DM Mono', size: 11 }, callback: v => '$' + v.toLocaleString() } }
-          }
+    SCHEMA (produce valid JSON matching this structure exactly):
+    {
+      "generated_at": "<YYYY-MM-DD today>",
+      "risk": {
+        "level": "<high|medium|low>",
+        "score": <integer 0-100>,
+        "label": "<e.g. HIGH RISK ENVIRONMENT>",
+        "summary": "<1-2 sentence market summary from impact_analyzer>"
+      },
+      "price": {
+        "current": <number â€” spot price in USD/ton>,
+        "currency": "USD",
+        "delta_pct": <number - percent vs 30-day avg, positive means above>,
+        "trend": "<up|down>",
+        "history_labels": ["<label>", ...],
+        "history_values": [<price>, ...]
+      },
+      "impact_distribution": {
+        "high": <count of high-impact news>,
+        "medium": <count of medium-impact news>,
+        "low": <count of low-impact news>
+      },
+      "top_risk_driver": {
+        "name": "<primary risk driver name>",
+        "horizon": "<e.g. Immediate - Price impact>"
+      },
+      "news": [
+        {
+          "headline": "<exact headline>",
+          "source": "<publication name>",
+          "date": "<e.g. Mar 05, 2026>",
+          "url": "<exact URL from news_collector>",
+          "impact": "<high|medium|low>",
+          "tag": "<tariff|energy|supply|demand|geo|esg>"
         }
-      });
-    </script>
-
+      ],
+      "recommendations": [
+        {
+          "title": "<recommendation title>",
+          "description": "<detailed description with specific data points>",
+          "priority": "<urgent|short|watch>",
+          "priority_label": "<e.g. URGENT - Act within 5 days>"
+        }
+      ]
+    }
   expected_output: >
-    A single complete HTML file starting with <!DOCTYPE html> and ending with
-    </html>. All CSS in a <style> tag in <head>. Chart.js loaded from CDN.
-    Google Fonts loaded via <link>. All data is REAL from previous agents.
-    All news headlines are clickable <a> tags with real URLs.
-    Output ONLY raw HTML. No markdown. No code fences. No explanation.
+    A single valid JSON object matching the schema above. All values MUST
+    come from the actual outputs of the previous agents. Output ONLY the
+    raw JSON object. No markdown, no code fences, no explanation.
   agent: dashboard_builder
